@@ -1,8 +1,8 @@
-"""Check the derivation steps shown in Sections II-C and III of the paper against direct solutions of problem (4).
+"""Check the derivation steps shown in Sections II-C and IV of the paper against direct solutions of problem (4).
 
 An active-set least-squares solver finds the optimal powers. Finite differences of the remaining
-cost give the marginal values. Check Lemma 1, Proposition 1, the mass response in Section III-B
-and Corollaries 1–3. Run with python checks/derivation_steps_check.py.
+cost give the marginal values. Check Lemma 1, Proposition 1, the mass response in Section IV-C,
+Proposition 2, Corollary 1 and Corollary A.2. Run with python checks/derivation_steps_check.py.
 """
 import numpy as np
 from scipy.optimize import lsq_linear
@@ -141,6 +141,6 @@ while used < 400:
     assert ws > 2 and np.all(a * g * dl[:-1] < g.max() / g.min() / ws)
 
 print('plans:', used, '| plans with exogenous prices only:', signs, '| of these with a weight that falls:', falls)
-print('Corollaries 1 and 2: no violation of the weight sum or the bounds on delta and Theta')
+print('Proposition 2 and Corollary 1: no violation of the weight sum or the bounds on delta and Theta')
 for name, err in worst.items():
     print(f'{name:34s} largest error {err:.1e}')

@@ -1,4 +1,4 @@
-"""Appendix B-B. Compare the one-state model with air representations 1–4 in Appendix B-A.
+"""Appendix B-A. Compare the one-state model with air representations 1–4.
 Use the tenfold discomfort coefficient at full power. R is the sum of the next twelve price
 weights relative to the case without limits. The five-minute grid brackets the crossing.
 The paper uses the mean parameters. The median parameters give an additional comparison."""
@@ -60,7 +60,7 @@ if __name__ == '__main__':
     homes = average_homes(sys.argv[1])
     for name, home in homes.items():
         U, H, CA, CM = home
-        label = 'Appendix B-B' if name == 'mean home' else 'additional comparison'
+        label = 'Appendix B-A' if name == 'mean home' else 'additional comparison'
         print(f'{name} ({label}): kappa {H / (U + H):.3f}, time constant of the mass {CM / H:.3f} h, of the air {CA / (U + H):.3f} h')
         for how in ('one state', 'hold', 'end', 'integral', 'average'):
             Y = seen(home, how, 24 + 60 + 48 + 1)

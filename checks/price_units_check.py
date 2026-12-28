@@ -1,4 +1,4 @@
-"""Check Table I, Proposition 1, Theorem 2 and Corollary 1 in price units.
+"""Check Table I, Propositions 1 and 3 and Corollary 1 in price units.
 Divide costs by the step length Delta before taking derivatives. S and d below denote
 the curvature and mass response before conversion. The cooling price is p here.
 
@@ -79,7 +79,7 @@ for _ in range(4000):
     slope_p, slope_q = f(p + e, q) - base, f(p, q + e) - base
     worst[2] = max(worst[2], abs(slope_p - (0 if lim[s] else w1[s])))
     worst[3] = max(worst[3], abs(slope_q - (w1[s] if lim[s] else 0)))
-    r0 = rng.integers(n)                                                        # Theorem: one more saturated step
+    r0 = rng.integers(n)                                                        # Proposition 3: one more saturated step
     if not lim[r0]:
         more = lim.copy()
         more[r0] = True
@@ -92,5 +92,5 @@ for _ in range(4000):
     worst[4] = max(worst[4], new(beta, kap, gg, lim, 0)[1].max())               # slopes within the uniform ratio: Theta stays below 1
 print(f'Table I, unit conversion errors: weights {worst[0]:.1e} (relative), Theta {worst[1]:.1e}')
 print(f'Proposition 1, weights against the first-order conditions: price {worst[2]:.1e}, temperature offset at full power {worst[3]:.1e}')
-print(f'Theorem 2: {pairs} pairs, wrong {signs}')
+print(f'Proposition 3: {pairs} pairs, wrong {signs}')
 print(f'Corollary 1: largest Theta within the uniform bound {worst[4]:.4f}')

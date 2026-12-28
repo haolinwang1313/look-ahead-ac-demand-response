@@ -1,5 +1,5 @@
-"""Check Sections II-C and III and Appendix A against the planning problem solved directly.
-The paper uses zero terminal curvature. The tests also use fixed positive curvature to check Theorem 2.
+"""Check Sections II-C and IV and Appendix A against the planning problem solved directly.
+The paper uses zero terminal curvature. The tests also use fixed positive curvature to check Proposition 3.
 
 Per unit of (U + H) * step:  J = sum[ c_r p_r + chi_r p_r^2 / 2 + g_r (T_r - S)^2 / 2 ] + end,   p_r = n_r - T_r + kap * M_r,   M_{r+1} = a M_r + bet T_r,
 S = 0, n_r = temperature that the room would reach above the schedule without cooling and with the mass at the schedule.  chi_r in [0, inf]:
@@ -8,8 +8,8 @@ S = 0, n_r = temperature that the room would reach above the schedule without co
   sig_r     = [bet kap chi_r g_r + (a^2 g_r + A^2 chi_r) sig_{r+1}] / (g_r + chi_r + bet kap sig_{r+1})
   dlt_{r+1} = [bet kap + (a^2 g_r + A^2 chi_r) dlt_r] / [g_r + chi_r (1 + bet kap g_r dlt_r)],   dlt = 0 at the first step,   Theta_r = a g_r dlt_r
   weight of c_s in lam at the first step:  bet (g_s + A sig_{s+1}) / (g_s + chi_s + bet kap sig_{s+1}) * prod rho;   of n_s: chi_s times that;   s limited: bet (g_s + A sig_{s+1}) prod rho
-The outputs cover the weights, sign criterion, mass response, uniform bound, present cooling,
-one full-power period, identities in the proof of Theorem 2 and the bid level from Section II-C."""
+The outputs cover the weights, sign condition, mass response, uniform bound, present cooling,
+one full-power period, identities in the proof of Proposition 3 and the bid level from Section II-C."""
 import sys
 import numpy as np
 
@@ -151,8 +151,8 @@ for _ in range(4000):                                                           
     over = 1.0001 * (1 - a * a) / (a * bet * kap)                               # just beyond the bound: long free time, then one step that hurts more
     tight = min(tight, printed(a, kap, np.r_[np.ones(2000), over], np.zeros(2001), 0.)[4][-1])
 print(f'Proposition 1: weights and curvature {err[0]:.1e}')
-print(f'Theorem 2: {changes[0]} changes, {wrong[0]} wrong, mass response {err[2]:.1e}, proof identities {err[6]:.1e}')
+print(f'Proposition 3: {changes[0]} changes, {wrong[0]} wrong, mass response {err[2]:.1e}, proof identities {err[6]:.1e}')
 print(f'Corollary 1: largest Theta within the bound {err[3]:.4f}, just beyond it at least {tight:.5f}')
-print(f'Corollary 2: present cooling response {err[4]:.1e}, {changes[1]} changes, {wrong[1]} wrong')
+print(f'Corollary A.2: present cooling response {err[4]:.1e}, {changes[1]} changes, {wrong[1]} wrong')
 print(f'Proposition A.1: one full-power period {err[5]:.1e}')
 print(f'Section II-C: bid level {err[7]:.1e}')

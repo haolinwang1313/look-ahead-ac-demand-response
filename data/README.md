@@ -7,7 +7,7 @@ All tables are UTF-8 CSV files with a header. Units are part of the column names
 | Item | File |
 | --- | --- |
 | Table II, Table F.I | `evaluation_days.csv` (day 1 without, day 2 with the outage) and `typical_cosim.csv` |
-| Table III, Table H.I | `long_island.csv` |
+| Table H.I | `long_island.csv` |
 | Table G.I | `conditions.csv` |
 | Fig. 5 | `comfort_weight_early_starts.csv` and, for the benchmark, `bid_formats.csv` |
 | Fig. 6 | `spare_capacity_tenths_by_day.csv` (rows of 2017) |
@@ -86,24 +86,24 @@ On Long Island, market `M` uses the model price and `H` the historical price. `c
 - `further_heat_waves.csv`: First day and 48-h mean temperature of the eight further heat waves.
 - `retail_limit_by_capacity.csv`: Time in which the retail price exceeds the bus-7 price, with the overheating and the feeder load in it, for four cooling capacities.
 
-## Checks of the criterion
+## Checks of Proposition 3
 
 - `critical_run_length.csv`: Critical length of a full-power period (Proposition A.1) in hours for a home with the mean parameters across ratios of discomfort coefficients and unsaturated lead times.
 - `two_plans_example.csv`: Data of the example with two plans that meet all first-order conditions (Appendix C-C).
-- `given_plan_checks.csv`: Checks of Proposition 1 and Theorem 2 on recorded states of both heat waves and typical weather (Appendix D-B).
+- `given_plan_checks.csv`: Checks of Propositions 1 and 3 on recorded states of both heat waves and typical weather (Appendix D-B).
 - `whole_plan_resolved.csv`: Sign agreement when one power limit is made non-binding and the whole plan is re-solved.
 - `whole_plan_classes.csv`: Shares of the seven outcome classes and omitted near-zero/near-one trials when re-solving the whole plan.
 - `whole_plan_other_steps.csv`: Sign agreement when making one power limit non-binding changes other steps.
 - `scheme_vs_first_order.csv`: Comparison of bid-level changes in the five-minute scheme (64 grid points) against the solution of the first-order conditions.
-- `criterion_vs_constant_rise.csv`: The criterion against the constant guess that every weight rises, for re-solved plans and for the response of the bid to a weather error (Appendices D-B and D-C).
-- `two_state_air.csv`: Sign agreement of the criterion against the two-state air-capacity model for four representations of a step.
-- `two_state_air_strata.csv`: Sign agreement in the two-state model stratified by change size (>1%, >10%) and criterion range.
+- `criterion_vs_constant_rise.csv`: The condition of Proposition 3 against the constant guess that every weight rises, for re-solved plans and for the response of the bid to a weather error (Appendices D-B and D-C).
+- `two_state_air.csv`: Sign agreement of the condition of Proposition 3 against the two-state air-capacity model for four representations of a step.
+- `two_state_air_strata.csv`: Sign agreement in the two-state model stratified by change size (>1%, >10%) and range of the condition value.
 - `further_checks.csv`: Single numbers from further checks that no other file contains. The column `note` names the check behind each number. If the three weather columns are empty, the note gives the total over the three weathers.
 
 ## Long Island
 
 - `long_island.csv`: Results for every sample, scenario, price, scheme and window. Table H.I gives the means of `main1`, `main2` and `main3`.
-- `long_island_criteria.csv`: Success criteria (`met`, `unmet` or `not judged`) of every Long Island comparison (Appendix H).
+- `long_island_criteria.csv`: Requirements on comfort and cost (`met`, `unmet` or `not judged`) of every Long Island comparison (Appendix H).
 - `long_island_groups.csv`: Severe overheating per home-day on Long Island with and without a setpoint drop when residents return.
 
 ## Measured homes

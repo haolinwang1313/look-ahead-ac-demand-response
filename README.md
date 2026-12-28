@@ -6,10 +6,10 @@ H. Wang, Z. Wu, W. Gu, and S. Yao
 
 ## Contents
 
-- [supplement.pdf](supplement.pdf): proofs and extensions of the criterion (Appendix A), heat capacity of the air (B), details of the scheme (C), checks of the criterion (D), test system, weather and generation cost (E), typical weather, peak load and outcomes by home (F), robustness (G), Long Island (H) and measured homes (I). Numbers without an appendix letter refer to the manuscript.
+- [supplement.pdf](supplement.pdf): omitted proofs and extensions (Appendix A), heat capacity of the air (B), details of the scheme (C), checks of Proposition 3 (D), test system, weather and generation cost (E), typical weather, peak load and outcomes by home (F), robustness (G), Long Island (H) and measured homes (I). Numbers without an appendix letter refer to the manuscript.
 - [data/](data/): the results behind the tables, figures and statements of the paper and the supplement. The [data guide](data/README.md) explains files, names and units.
 - [scheme/](scheme/): the proposed scheme, the schemes it is compared with, and an offline emulator of the main test system.
-- [checks/](checks/): numerical checks of the theorems, propositions and examples.
+- [checks/](checks/): numerical checks of the propositions and examples.
 - [inputs/](inputs/): homes, loads, grid and weather for the emulator.
 
 ## Quick start

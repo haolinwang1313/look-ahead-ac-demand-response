@@ -1,5 +1,5 @@
-"""Check Theorem 1 and Corollary A.1 on the sum of the price weights.
-Theorem 1 holds the terminal marginal value fixed. Appendix A-C also lets it move with the prices.
+"""Check Proposition 2 and Corollary A.1 on the sum of the price weights.
+Proposition 2 holds the terminal marginal value fixed. Appendix A-C also lets it move with the prices.
 
 One home, steps t+1..t+n, mass state only. Prices c_r + chi_r P_r/(U+H), chi_r in [0, inf]; chi = inf is a saturated step (P fixed).
 The weights are taken from the whole problem solved as one linear system (no recursion), and compared with
