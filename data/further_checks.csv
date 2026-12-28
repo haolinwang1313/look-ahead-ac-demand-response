@@ -1,0 +1,27 @@
+quantity,june_2017,june_2021,typical,unit,note
+Mean setpoint difference between the solution of the first-order conditions and a backward pass on 1024 grid points,0.005,0.012,,degF,Solution of the first-order conditions (Appendix D-A). One plan per home and hour (36240 per heat wave).
+"Error of the elasticity of the marginal value of stored cooling if the power limits are neglected, 95% quantile",0.11,0.14,,1,"Recorded plans (Appendix D-B). Prices of one hour moved by 0.1%, formula without limits."
+Plans with a period of at least two consecutive steps at full power,24614,24730,,plans,Response of the bid to a weather error (Appendix D-C). Out of 36240 plans per heat wave.
+"Share of signs given by the second simple guess, by number",51,49,,%,"Response of the bid to a weather error (Appendix D-C). Guess: a fall if the home is occupied and too warm in step r. Scheme with 64 grid points, trials in which other steps changed."
+"Share of signs given by the second simple guess, weighted by size",6,7,,%,Response of the bid to a weather error (Appendix D-C). Same trials as in the row above.
+Plans on which Corollary A.1(b) and (c) held,,,,plans,"Sum of the weights (Appendix D-B). 102103 plans in total for the three weathers, that is, all plans with a saturated step and without a corner."
+Trials in which the limit raised the effect of a common price move and no other step changed,,,,trials,"Sum of the weights (Appendix D-B). 26017 trials in total for the three weathers, that is, all such trials with the price moved equally far past the limit or the limit removed."
+Share of the reduction of severe overheating relative to the benchmark in the two hours after the evening setpoint starts,86,85,,%,Co-simulations with 16 grid points (Appendix F). Both evaluation days together (scheme/effect_check.py).
+"End of the unbroken evening run of the home in Fig. 4, proposed scheme",20:15,,,clock time,Co-simulations with 16 grid points. Day 1 (20 June 2017).
+"End of the unbroken evening run of the home in Fig. 4, with limits ignored",21:30,,,clock time,Co-simulations with 16 grid points. Day 1 (20 June 2017).
+"Peak load at bus 7 on the outage day, proposed scheme",237.5,239.5,,MW,Co-simulations with 16 grid points. Highest five-minute value of day 2.
+"Peak load at bus 7 on the outage day, benchmark",241.3,244.4,,MW,Co-simulations with 16 grid points. Highest five-minute value of day 2.
+"Time of the peak load at bus 7 on the outage day, proposed scheme",19:50,19:05,,clock time,Co-simulations with 16 grid points. Day 2.
+"Time of the peak load at bus 7 on the outage day, benchmark",19:20,19:10,,clock time,Co-simulations with 16 grid points. Day 2.
+"Time of the highest peak load at bus 7 of both days, proposed scheme",18:40,17:25,18:20,clock time,Co-simulations with 16 grid points. On day 1 in all three weathers.
+"Time of the highest peak load at bus 7 of both days, benchmark",,,19:20,clock time,Co-simulations with 16 grid points. On day 2 with typical weather.
+"Time of the highest peak load at bus 7 of both days, with limits ignored",,,19:20,clock time,Co-simulations with 16 grid points. On day 2 with typical weather.
+"Median price at bus 7 during the outage, benchmark",0.41,0.42,,USD/kWh,Co-simulations of the benchmark (Fig. E.1).
+"Median price at bus 7 outside the outage, benchmark",0.02,0.02,,USD/kWh,Co-simulations of the benchmark (Fig. E.1).
+Load understated by the bids of the benchmark later in the outage,24,25,,MW,Audit of the grid limits in the co-simulations (Appendix E-C). Mean after the first clearing of the outage.
+"Transmission losses later in the outage, proposed scheme",9,9,,MW,Audit of the grid limits in the co-simulations (Appendix E-C). About 9 MW in both heat waves.
+Time between the start of the outage and the next clearing,4.75,4.75,,min,Audit of the grid limits in the co-simulations (Appendix E-C). Values marked as later in the outage start after it.
+Upper bound of the apparent power at the substation,6.2,6.2,,MVA,Audit of the grid limits in the co-simulations (Appendix E-C). The apparent power stays below this value under every scheme.
+Rating of the substation transformer,8.4,8.4,,MVA,Audit of the grid limits in the co-simulations (Appendix E-C). For comparison with the row above.
+"Generation cost below the uniform early start at equal severe overheating, lower end",1.3,1.4,,%,Offline runs with 64 grid points (Appendix G). Interpolated between values of the comfort parameter.
+"Generation cost below the uniform early start at equal severe overheating, upper end",1.9,2.1,,%,Offline runs with 64 grid points (Appendix G). Interpolated between values of the comfort parameter.

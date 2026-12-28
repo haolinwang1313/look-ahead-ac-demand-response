@@ -1,0 +1,5 @@
+bus,pmin_MW,pmax_MW,quadratic_cost_USD_per_MW2h,linear_cost_USD_per_MWh,fixed_cost_USD_per_h
+1,10.0,247.0,0.03,1.3,180.0
+2,10.0,192.0,0.085,3.0,100.0
+3,10.0,128.0,0.122,5.0,135.0
+9,0.0,250.0,3.0,50.0,1500.0

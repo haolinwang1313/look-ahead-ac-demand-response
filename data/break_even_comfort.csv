@@ -1,0 +1,5 @@
+weather,homes,count,comfort_parameter_half_break_even,worse_off_at_0.025,worse_off_at_0.05,worse_off_at_0.1,worse_off_at_0.2,equal_refund_USD,worse_off_after_refund_at_005
+hw2017,all,755,0.1551,745,691,527,277,3.697,166
+hw2017,least_spare_10_percent,76,0.0777,72,53,36,19,3.697,29
+hw2021,all,755,0.1761,751,705,574,331,4.439,167
+hw2021,least_spare_10_percent,76,0.1273,73,57,40,22,4.439,32

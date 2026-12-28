@@ -1,0 +1,15 @@
+quantity,step_1,step_2,unit
+step length,1.0,1.0,h
+U,0.152,0.152,kW/degF
+H,2.058,2.058,kW/degF
+C,1.505,1.505,kWh/degF
+outdoor temperature,110.0,110.0,degF
+heat gain,1.7,1.7,kW
+full power (cooling),10.0,10.0,kW
+scheduled setpoint,85.0,79.0,degF
+half-width of the setpoint range,3.0,3.0,degF
+"discomfort coefficient, room too warm",0.0015,0.015,USD/kWh per degF
+"discomfort coefficient, room too cool",0.0015,0.0015,USD/kWh per degF
+electricity price per unit of cooling,0.1,0.2,USD/kWh
+mass temperature before step 1,85.0,,degF
+value of stored cooling after step 2,,0.05,USD/kWh

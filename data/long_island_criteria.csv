@@ -1,0 +1,73 @@
+year,sample,market,window,control,criteria
+2016,main1,M,two_days,benchmark,unmet
+2016,main1,M,two_days,limits_ignored,not judged
+2016,main1,M,four_days,benchmark,met
+2016,main1,M,four_days,limits_ignored,unmet
+2016,main1,H,two_days,benchmark,unmet
+2016,main1,H,two_days,limits_ignored,unmet
+2016,main1,H,four_days,benchmark,unmet
+2016,main1,H,four_days,limits_ignored,unmet
+2016,S2,M,two_days,benchmark,unmet
+2016,S2,M,two_days,limits_ignored,not judged
+2016,S2,M,four_days,benchmark,met
+2016,S2,M,four_days,limits_ignored,unmet
+2016,main2,M,two_days,benchmark,unmet
+2016,main2,M,two_days,limits_ignored,unmet
+2016,main2,M,four_days,benchmark,met
+2016,main2,M,four_days,limits_ignored,unmet
+2016,main2,H,two_days,benchmark,unmet
+2016,main2,H,two_days,limits_ignored,unmet
+2016,main2,H,four_days,benchmark,unmet
+2016,main2,H,four_days,limits_ignored,unmet
+2016,main3,M,two_days,benchmark,unmet
+2016,main3,M,two_days,limits_ignored,not judged
+2016,main3,M,four_days,benchmark,met
+2016,main3,M,four_days,limits_ignored,unmet
+2016,main3,H,two_days,benchmark,unmet
+2016,main3,H,two_days,limits_ignored,unmet
+2016,main3,H,four_days,benchmark,unmet
+2016,main3,H,four_days,limits_ignored,unmet
+2016,S1,M,two_days,benchmark,unmet
+2016,S1,M,two_days,limits_ignored,not judged
+2016,S1,M,four_days,benchmark,met
+2016,S1,M,four_days,limits_ignored,unmet
+2016,S1,H,two_days,benchmark,unmet
+2016,S1,H,two_days,limits_ignored,unmet
+2016,S1,H,four_days,benchmark,unmet
+2016,S1,H,four_days,limits_ignored,unmet
+2019,main1,M,two_days,benchmark,met
+2019,main1,M,two_days,limits_ignored,not judged
+2019,main1,M,four_days,benchmark,met
+2019,main1,M,four_days,limits_ignored,met
+2019,main1,H,two_days,benchmark,unmet
+2019,main1,H,two_days,limits_ignored,unmet
+2019,main1,H,four_days,benchmark,unmet
+2019,main1,H,four_days,limits_ignored,unmet
+2019,S2,M,two_days,benchmark,met
+2019,S2,M,two_days,limits_ignored,not judged
+2019,S2,M,four_days,benchmark,met
+2019,S2,M,four_days,limits_ignored,met
+2019,main2,M,two_days,benchmark,met
+2019,main2,M,two_days,limits_ignored,met
+2019,main2,M,four_days,benchmark,met
+2019,main2,M,four_days,limits_ignored,met
+2019,main2,H,two_days,benchmark,unmet
+2019,main2,H,two_days,limits_ignored,unmet
+2019,main2,H,four_days,benchmark,unmet
+2019,main2,H,four_days,limits_ignored,unmet
+2019,main3,M,two_days,benchmark,met
+2019,main3,M,two_days,limits_ignored,not judged
+2019,main3,M,four_days,benchmark,met
+2019,main3,M,four_days,limits_ignored,met
+2019,main3,H,two_days,benchmark,unmet
+2019,main3,H,two_days,limits_ignored,unmet
+2019,main3,H,four_days,benchmark,unmet
+2019,main3,H,four_days,limits_ignored,unmet
+2019,S1,M,two_days,benchmark,met
+2019,S1,M,two_days,limits_ignored,not judged
+2019,S1,M,four_days,benchmark,met
+2019,S1,M,four_days,limits_ignored,met
+2019,S1,H,two_days,benchmark,unmet
+2019,S1,H,two_days,limits_ignored,unmet
+2019,S1,H,four_days,benchmark,unmet
+2019,S1,H,four_days,limits_ignored,unmet
