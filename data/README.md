@@ -98,11 +98,15 @@ On Long Island, market `M` uses the model price and `H` the historical price. `c
 - `criterion_vs_constant_rise.csv`: The condition of Proposition 3 against the constant guess that every weight rises, for re-solved plans and for the response of the bid to a weather error (Appendices D-B and D-C).
 - `two_state_air.csv`: Sign agreement of the condition of Proposition 3 against the two-state air-capacity model for four representations of a step.
 - `two_state_air_strata.csv`: Sign agreement in the two-state model stratified by change size (>1%, >10%) and range of the condition value.
+- `load_forecast_errors.csv`: Offline results (64 grid points) if the forecast of all other load at bus 7 has an error that grows to 10% or 20% after 12 h (Appendix G).
+- `load_forecast_accuracy.csv`: Error of the forecast of the uncontrolled feeder load in the finished co-simulations, by lead (Appendix C-A).
+- `plan_accuracy.csv`: Planned against co-simulated room temperature in occupied hours, by lead, without rounds in which an outage starts or ends in between. Also the planned share of full power in hours in which an air conditioner ran without a stop (Appendix C-D).
+- `sweeps.csv`: Offline results with 2, 5 and 10 sweeps of the backward and forward passes (Appendix C-B). `dispatch_cost_kUSD` counts a constant network loss, unlike the generation cost of the paper.
 - `further_checks.csv`: Single numbers from further checks that no other file contains. The column `note` names the check behind each number. If the three weather columns are empty, the note gives the total over the three weathers.
 
 ## Long Island
 
-- `long_island.csv`: Results for every sample, scenario, price, scheme and window. Table H.I gives the means of `main1`, `main2` and `main3`.
+- `long_island.csv`: Results for every sample, scenario, price, scheme and window. Table H.I gives the means of `main1`, `main2` and `main3` over four days.
 - `long_island_criteria.csv`: Requirements on comfort and cost (`met`, `unmet` or `not judged`) of every Long Island comparison (Appendix H).
 - `long_island_groups.csv`: Severe overheating per home-day on Long Island with and without a setpoint drop when residents return.
 
