@@ -1,0 +1,13 @@
+home_rounds,passes,method,extra_cost_over_energy_cost_median,extra_cost_over_energy_cost_p95,extra_cost_over_energy_cost_p99,first_power_error_over_rated_median,first_power_error_over_rated_p95,first_power_error_over_rated_p99,slope_closer_pct,slope_farther_pct
+276,1,with slope,4.7e-05,3.8e-02,6.3e-02,4.4e-05,1.0e-02,7.4e-02,26.8,19.9
+276,1,without slope,6.8e-05,8.8e-02,1.2e-01,4.3e-05,9.5e-03,9.2e-02,26.8,19.9
+276,2,with slope,-3.9e-16,6.7e-03,1.9e-02,0.0e+00,9.1e-05,3.0e-02,60.9,0.0
+276,2,without slope,4.0e-06,3.1e-01,7.7e-01,5.6e-07,4.1e-01,1.0e+00,60.9,0.0
+276,3,with slope,-6.8e-16,9.1e-04,6.9e-03,0.0e+00,1.7e-06,1.8e-02,58.3,0.0
+276,3,without slope,3.8e-06,8.1e-01,2.6e+00,8.8e-08,4.9e-01,1.0e+00,58.3,0.0
+276,5,with slope,-8.7e-16,9.6e-08,1.3e-05,0.0e+00,2.0e-14,7.5e-05,53.6,0.0
+276,5,without slope,1.5e-05,3.1e+00,1.4e+01,5.2e-09,1.0e+00,1.0e+00,53.6,0.0
+276,10,with slope,-1.1e-15,6.7e-16,6.7e-15,0.0e+00,1.7e-14,1.9e-08,43.1,1.1
+276,10,without slope,9.4e-05,1.5e+01,2.0e+01,7.2e-13,1.0e+00,1.0e+00,43.1,1.1
+276,30,with slope,-1.0e-15,6.7e-16,6.7e-15,0.0e+00,1.7e-14,1.9e-08,39.9,0.0
+276,30,without slope,7.8e-03,1.7e+01,2.3e+01,5.9e-15,1.0e+00,1.0e+00,39.9,0.0

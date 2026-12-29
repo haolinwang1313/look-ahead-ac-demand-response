@@ -26,20 +26,32 @@ The last command simulates a warm-up day and the two evaluation days of June 201
 
 ## Compare the schemes
 
-`frontier.py` takes an output file, a quoted list of schemes and one or more weather names (`hw2017`, `hw2021` or `typical`). One look-ahead run takes several minutes.
+`frontier.py` takes an output file, a quoted list of schemes and one or more weather names (`hw2017`, `hw2021` or `typical`).
 
 ```sh
 uv run --locked python scheme/frontier.py out/main.jsonl "benchmark limits_ignored limits_ignored~early15 proposed" hw2017 hw2021
 ```
 
-| Command | Scheme |
-| --- | --- |
-| `proposed` | Proposed scheme, which anticipates both power limits |
-| `limits_ignored` | Same scheme with future power limits ignored in the backward pass |
-| `benchmark` | Bids from the mean and standard deviation of recent prices |
-| `fixed_setpoints` | No response to prices |
+In each iteration, a forward pass predicts prices and wall temperatures. A backward pass along those temperatures updates the marginal value of stored cooling and its slope. There are two iterations per round and eight in the first round and when a generator trips or returns. The proposed demand curve sums the predicted five-minute mean power of the units, taking account of each unit's on or off state and thermostat deadband.
 
-Modifiers follow a `~`: `~early15` and `~early30` (uniform early start), `~curve` (benchmark with the demand curve), `~rated` (proposed scheme with the bid format of the benchmark), `~grid64` (64 grid points instead of 16) and `~alpha0.1` (comfort parameter instead of 0.05). A weather name can carry an outage bus (`hw2017@3`, or `@0` for no outage) or a temperature shift in °F (`hw2017-8`).
+Attach modifiers to a scheme with `~`, for example `proposed~passes5`.
+
+| Code | Meaning |
+| --- | --- |
+| `proposed` | Anticipate both power limits |
+| `limits_ignored` | Ignore future power limits in the backward pass |
+| `benchmark` | Bid from the moving mean and standard deviation of recent prices |
+| `fixed_setpoints` | Follow the setpoint schedule without responding to prices |
+| `benchmark~curve` | Benchmark, with a demand curve from the planned mean power |
+| `~rated` | Use the benchmark bid format |
+| `~early15`, `~early30` | Start all units up to 15 or 30 minutes earlier (`early15` on Long Island) |
+| `~alpha0.1` | Use a discomfort coefficient of 0.1 in bids (default 0.05) |
+| `~flat` | Omit the slope of the marginal value of stored cooling |
+| `~nocycles` | Submit a curve from planned mean power |
+| `~passesN` | Use N iterations in ordinary rounds. The tests use 1, 3, 5 and 10 |
+| `full_only`, `off_only` | Anticipate only the upper or lower limit |
+
+A weather name can carry an outage bus (`hw2017@3`, or `@0` for no outage) or a temperature shift in °F (`hw2017-8`).
 
 Each output line holds one run. The main keys are `over3` (severe overheating), `J` (total overheating) and `B` (absolute deviation) in °F h per home, `C` (generation cost) and `Z` (generation cost plus discomfort cost) in thousand USD, and `bill` in USD per home. The suffix `_day2` marks the outage day. Fixed setpoints have no bill.
 
@@ -49,7 +61,8 @@ The tables of the paper report co-simulations. The emulator replaces the buildin
 
 | Module in `scheme/` | Content |
 | --- | --- |
-| `bidding.py` | Forecasts, backward pass, forward pass and demand curve of the proposed scheme |
+| `bidding.py` | Weather, load forecasts and thermostat schedules |
+| `path.py` | Forward and backward passes along the planned wall temperatures and the demand curve from unit on and off states |
 | `network.py`, `losses.py` | DC dispatch of the modified nine-bus system, and generation cost with losses |
 | `emulator.py`, `params.py`, `history.py` | Two-state homes, retail auction, parameters and weather input |
 | `variants.py`, `frontier.py` | Modifiers and the command line |

@@ -11,7 +11,6 @@ from pathlib import Path
 
 import numpy as np
 
-import bidding
 import emulator as em
 import variants
 from losses import settled
@@ -27,7 +26,6 @@ def run_cases(rules, weathers):
         c = em.load(INPUTS / 'history.npz', INPUTS, INPUTS / 'weather' / f'{weather}.dat', unit=unit)
         c['to'][288:] += float(shift or 0)
         for rule in rules:
-            bidding.GRID = 16
             x = em.run(c, **variants.options(rule, c))
             x['loss'] = settled(grid, c, x)
             scores, homes = em.score(c, x)

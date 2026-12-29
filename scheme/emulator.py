@@ -5,6 +5,7 @@ import numpy as np
 
 import params as pr
 from bidding import Planner, two_sided
+from path import PathPlanner
 from history import DT, read_weather
 from network import at, price_table, solve
 from tesp_support.original.hvac_agent import hvac
@@ -76,7 +77,7 @@ def recovery(k, T, M, S0, steps, was, flat_out):
     return S, go
 
 
-def run(c, rule, shift=0, seed=0, planner=Planner, early='', report=None, window=288, seen_by_market=None):
+def run(c, rule, shift=0, seed=0, planner=None, early='', report=None, window=288, seen_by_market=None):
     """rule: 'benchmark' = published text (mean and deviation of the last 24 h; the fixed
     ones until 288 prices have cleared), 'fixed_setpoints' = no response, or one of RULES.  report = what the aggregator submits for the
     homes: 'rated' (published: rated power of each unit at its bid price) or 'curve' (demand curve predicted by the thermal
@@ -107,6 +108,8 @@ def run(c, rule, shift=0, seed=0, planner=Planner, early='', report=None, window
     if 'active' in c:
         S1[:, ~active] = S0[:, ~active]
     outage = lambda sec: c['unit'] if in_window(c, sec) else None
+    if planner is None:
+        planner = PathPlanner if own else Planner
     plan = planner(bidders, c, tab, ALPHA, RULES.get(rule, 'both')) if own or curve else None
     if plan:
         plan.sched, plan.away = S1[:288, active] - shift, (away & away[ahead])[:288, active]

@@ -12,7 +12,7 @@ year,sample,market,window,control,criteria
 2016,S2,M,four_days,benchmark,met
 2016,S2,M,four_days,limits_ignored,unmet
 2016,main2,M,two_days,benchmark,unmet
-2016,main2,M,two_days,limits_ignored,unmet
+2016,main2,M,two_days,limits_ignored,not judged
 2016,main2,M,four_days,benchmark,met
 2016,main2,M,four_days,limits_ignored,unmet
 2016,main2,H,two_days,benchmark,unmet

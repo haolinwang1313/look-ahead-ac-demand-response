@@ -1,7 +1,7 @@
 """One home on a hot evening: the smallest example of the scheme (report only, no market, one plan from noon to midnight).
 Home with the mean parameters of the test feeder, flat price, setpoint 85 degF until 18:00 and 79 degF afterwards.
 Problem (4) with power limits only (no setpoint range) is solved in three ways:
-  proposed        backward pass (12) on a fine grid, limits anticipated
+  proposed        forward and backward passes along the planned mass temperatures, limits anticipated
   limits ignored  the same with the price in every step of the backward pass; the power limits hold when the plan is carried out
   direct          problem (4) as a bounded convex program in the powers (L-BFGS-B), independent of the recursion"""
 import sys
@@ -21,42 +21,30 @@ free = lambda M: (U * OUT + H * M + GAIN) / (U + H)
 power = lambda M, T: U * (OUT - T) + H * (M - T) + GAIN
 
 
-def step(k, M, lam):
-    x = c[k] - kap * lam
-    T = S[k] + x / np.where(x > 0, gw[k], gc)
+def step(k, M, w, dw, X, limits=True):
+    """Room temperature of step k from the marginal value w of stored cooling and its curvature dw along the planned mass temperatures X, as in path.py."""
+    x = c[k] - kap * (w[k + 1] + dw[k + 1] * (M + beta * (S[k] - M) - X[k + 1]))
+    T = S[k] + x / (np.where(x > 0, gw[k], gc) + beta * kap * dw[k + 1])
     lo, hi = free(M) - FULL / (U + H), free(M)
-    R = np.minimum(np.maximum(T, lo), hi)
-    own = kap * lam + np.where(R > S[k], gw[k], gc) * (R - S[k])
-    return R, np.where((T < lo) | (T > hi), own, c[k])
+    return min(max(T, lo), hi), limits and not lo <= T <= hi, T
 
 
-grid = np.linspace(60, 100, 4001)
-
-
-def back(limits):
-    W = np.empty((N + 1, grid.size)); W[N] = LAST
-    for k in range(N - 1, -1, -1):
-        if not limits:
-            W[k] = a * W[k + 1] + beta * c[k]; continue
-        w = W[k + 1]
-        for _ in range(30):
-            T, _ = step(k, grid, w); w = .5 * w + .5 * np.interp(a * grid + beta * T, grid, W[k + 1])
-        T, own = step(k, grid, w); W[k] = a * w + beta * own
-    return W
-
-
-def run(W, M=85.):
-    out = []
-    for k in range(N):
-        # value of stored cooling at the mass temperature the step leads to (bisection on the room temperature)
-        lo, hi = free(M) - FULL / (U + H), free(M)
-        for _ in range(60):
-            mid = (lo + hi) / 2
-            T, _ = step(k, M, np.interp(a * M + beta * mid, grid, W[k + 1]))
-            lo, hi = (mid, hi) if T > mid else (lo, mid)
-        T = (lo + hi) / 2
-        out.append((T, power(M, T), M)); M = a * M + beta * T
-    return np.array(out).T, M
+def plan(limits, passes=8, M=85.):
+    w, dw, X = np.full(N + 1, LAST), np.zeros(N + 1), np.full(N + 1, M)
+    for n in range(passes + 1):
+        Y, T = np.full(N + 1, M), np.empty(N)
+        for k in range(N):                                                      # forward pass: the power limits always hold
+            T[k], _, _ = step(k, Y[k], w, dw, X); Y[k + 1] = a * Y[k] + beta * T[k]
+        X = Y
+        if n == passes:
+            return T, power(X[:-1], T), X[:-1]
+        w, dw = np.full(N + 1, LAST), np.zeros(N + 1)
+        for k in range(N - 1, -1, -1):                                          # backward pass along X
+            real, hit, wish = step(k, X[k], w, dw, X, limits)
+            t = real if hit else wish
+            ahead, g = w[k + 1] + dw[k + 1] * (a * X[k] + beta * t - X[k + 1]), gw[k] if t > S[k] else gc
+            w[k] = beta * g * (t - S[k]) + (a + beta * kap) * ahead if hit else beta * c[k] + a * ahead
+            dw[k] = beta * kap * g + (a + beta * kap) ** 2 * dw[k + 1] if hit else a * a * dw[k + 1] * g / (g + beta * kap * dw[k + 1])
 
 
 def cost(P, M=85.):
@@ -83,7 +71,7 @@ def show(name, P, T, M):
 print(f'kappa {kap:.3f} beta {beta:.4f}; steady cooling at 79 degF {U*(OUT-79)+GAIN:.2f} kW of {FULL}; mass 85 degF at 18:00: room at full power {free(85.)-FULL/(U+H):.2f} degF')
 res = {}
 for name, lim in (('proposed', True), ('limits ignored', False)):
-    (T, P, M), _ = run(back(lim)); res[name] = P; show(name, P, T, M)
+    T, P, M = plan(lim); res[name] = P; show(name, P, T, M)
 s = minimize(cost, res['proposed'] * .9 + .5, jac=True, method='L-BFGS-B', bounds=[(0, FULL)] * N, options=dict(maxiter=20000, maxfun=200000, ftol=1e-15, gtol=1e-10))
 M, Ts, Ms = 85., [], []
 for k in range(N):
