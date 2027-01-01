@@ -1,4 +1,4 @@
-"""Appendix A-D. Proposition 3 needs a terminal cost whose curvature does not change.
+"""Proposition 3 needs a terminal cost whose curvature does not change.
 Three-step example with U = H = 1, a = beta = kappa = 1/2, the same discomfort coefficient in both later steps and V(M) = 8/3 max(M - 1, 0)^3.
 Weather that turns the first step off lowers the weight of the price of the second step from 4/9 to 3/8.
 Weight = change of beta * P_2 per unit of the mass temperature at the start (envelope theorem)."""

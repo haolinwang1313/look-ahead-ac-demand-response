@@ -1,4 +1,4 @@
-"""Check Table I, Propositions 1 and 3 and Corollary 1 in price units.
+"""Check the unit conversion, Propositions 1 and 3 and Corollary A.2 in price units.
 Divide costs by the step length Delta before taking derivatives. S and d below denote
 the curvature and mass response before conversion. The cooling price is p here.
 
@@ -90,7 +90,7 @@ for _ in range(4000):
                 signs += np.sign(w2[s] / w1[s] - 1) != np.sign(1 - th1[min(s, r0)]) and abs(w2[s] / w1[s] - 1) > 1e-13
     ratio, gg = (1 - (1 - beta) ** 2) / ((1 - beta) * beta * kap), g.min() * (1 + rng.random(n) * ((1 - (1 - beta) ** 2) / ((1 - beta) * beta * kap) - 1))
     worst[4] = max(worst[4], new(beta, kap, gg, lim, 0)[1].max())               # slopes within the uniform ratio: Theta stays below 1
-print(f'Table I, unit conversion errors: weights {worst[0]:.1e} (relative), Theta {worst[1]:.1e}')
+print(f'Unit conversion errors: weights {worst[0]:.1e} (relative), Theta {worst[1]:.1e}')
 print(f'Proposition 1, weights against the first-order conditions: price {worst[2]:.1e}, temperature offset at full power {worst[3]:.1e}')
 print(f'Proposition 3: {pairs} pairs, wrong {signs}')
-print(f'Corollary 1: largest Theta within the uniform bound {worst[4]:.4f}')
+print(f'Corollary A.2: largest Theta within the uniform bound {worst[4]:.4f}')

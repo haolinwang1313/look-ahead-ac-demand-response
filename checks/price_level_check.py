@@ -1,5 +1,5 @@
 """Check Proposition 2 and Corollary A.1 on the sum of the price weights.
-Proposition 2 holds the terminal marginal value fixed. Appendix A-C also lets it move with the prices.
+Proposition 2 holds the terminal marginal value fixed. Appendix A-D also lets it move with the prices.
 
 One home, steps t+1..t+n, mass state only. Prices c_r + chi_r P_r/(U+H), chi_r in [0, inf]; chi = inf is a saturated step (P fixed).
 The weights are taken from the whole problem solved as one linear system (no recursion), and compared with
@@ -7,7 +7,7 @@ The weights are taken from the whole problem solved as one linear system (no rec
 Check the recursion and kappa Omega <= A. In Corollary A.1, (a) raising one supply slope cannot lower
 the sum of the other weights, (b) compares total and partial sums with those without limits, and
 (c) bounds the share regained when the terminal marginal value moves with the prices.
-Use the unrounded means of U, H and C for the example in Appendix A-C."""
+Use the unrounded means of U, H and C for the example in Appendix A-D."""
 from pathlib import Path
 import numpy as np
 rng = np.random.default_rng(20261223)
@@ -70,5 +70,5 @@ with np.load(Path(__file__).resolve().parents[1] / 'inputs/history.npz') as home
     U, H, C = (homes[key].mean() for key in ('U', 'H', 'CM'))
 a = np.exp(-H / (12 * C))
 A = a + (1 - a) * H / (U + H)
-print('Appendix A-C, mean home, lower bound on the share regained:',
+print('Appendix A-D, mean home, lower bound on the share regained:',
       ', '.join(f'{5 * m} min {(A ** m - a ** m) / (1 - a ** m):.2%}' for m in (6, 12, 36, 60)))

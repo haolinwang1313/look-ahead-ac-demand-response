@@ -77,6 +77,6 @@ if __name__ == '__main__':                                       # self-check ag
         r = rundcopf(c, opt)
         p, cost, flow, _ = solve(*q, out)
         assert r['success'] and not np.isnan(p[0]), (q, out)
-        worst = np.maximum(worst, [abs(p[0] - r['bus'][6, 13] / 1000), abs(cost[0] + (100 if out else 0) - r['f'])])
+        worst = np.maximum(worst, [abs(p[0] - r['bus'][6, 13] / 1000), abs(cost[0] - r['f'])])
         full += flow[0] > LIMIT - 1e-3
     print(f'400 random loads, line 6-7 full in {full}: largest price difference {worst[0]:.2e} USD/kWh, cost {worst[1]:.2e} USD/h')

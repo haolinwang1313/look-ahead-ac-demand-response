@@ -1,7 +1,6 @@
 """Thermostat schedules, shared forecasts and the benchmark demand curve.
 
-PathPlanner supplies the look-ahead bids. Only the independent checks in
-theory_check and reference_cost use the recursion on 1,024 mass temperatures.
+PathPlanner (path.py) supplies the look-ahead bids.
 """
 import numpy as np
 import params as pr
